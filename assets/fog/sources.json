@@ -1,0 +1,151 @@
+[
+  {
+    "url": "https://assets.deadbydaylight.com/K01_The_Trapper_bd1ca1a3dc.png",
+    "path": "characters/trapper.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/a4260d790ba1bd4b4411619ab402360e/74843/trapper_unnerving_presence_766957a952.png",
+    "path": "perks/unnerving.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/66d64635fbcccfe24d7b9ee608ae4099/74843/trapper_brutal_strength_0ed3bb70e5.png",
+    "path": "perks/brutal.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/aed31724d35b953b8a56df10959ae79b/74843/trapper_agitation_791ac97203.png",
+    "path": "perks/agitation.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/K08_The_Huntress_28b701878e.png",
+    "path": "characters/huntress.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/b5622396532be1bd1e367e10928ac053/388f3/huntress_beast_of_prey_8420127ef6.png",
+    "path": "perks/beast.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/8ff570e6d82c67588598f122daf27824/388f3/huntress_territorial_imperative_fa61269e4f.png",
+    "path": "perks/territorial.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/afa59150c1f77ec4b65919efc7c25d53/388f3/huntress_hex_huntress_lullaby_e4bce4f19a.png",
+    "path": "perks/lullaby.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/K02_The_Wraith_d67b566a99.png",
+    "path": "characters/wraith.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/87198a53c6adff0705e5efc1f0b1021c/74843/wraith_predator_2d7b93da42.png",
+    "path": "perks/predator.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/ffa9f5e6f1f442b7b19c125deb801858/74843/wraith_blood_hound_72aa1367e2.png",
+    "path": "perks/bloodhound.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/1a97b21a86b27c6e09e7b3c1f82c6b4c/74843/wraith_shadow_born_cb4e53f714.png",
+    "path": "perks/shadowborn.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/K03_The_Hillbilly_2f1d5b9c43.png",
+    "path": "characters/hillbilly.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/12e7a5f9a83b8276e3d19042901e2499/74843/hillbilly_enduring_2db4a1bba5.png",
+    "path": "perks/enduring.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/e9b0e7aec605bc7786917e8c60f5bf85/74843/hillbilly_lightborn_7a5e526c98.png",
+    "path": "perks/lightborn.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/a177a80a2d9786656a0f4a8268a76287/74843/hillbilly_tinkerer_6886e286d4.png",
+    "path": "perks/tinkerer.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/S01_Dwight_Fairfield_faf6e30e4d.png",
+    "path": "characters/dwight.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/c4b29dccd37fe298ea3d4861613bd39f/74843/Dwight_bond_f0509f10a3.png",
+    "path": "perks/bond.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/dd5f8b8ab4a21afe8225b6ba9afcadc0/74843/Dwight_Prove_Thyself_4e39876e0a.png",
+    "path": "perks/prove.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/c598d8aaabf6886c5331029630a0600c/74843/Dwight_Leader_435cf23732.png",
+    "path": "perks/leader.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/S02_Meg_Thomas_81c3064711.png",
+    "path": "characters/meg.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/1e9a8ab4e3389178eeb73807a9c6a02d/74843/Meg_Sprint_Burst_8a89491775.png",
+    "path": "perks/sprint.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/fa509526c9065ec5b1276244d74b40f7/74843/Meg_Quick_and_Quiet_2a7992c134.png",
+    "path": "perks/quiet.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/3d87bea762e715c690418b646e3b5da7/74843/Meg_adrenaline_72d3c416c1.png",
+    "path": "perks/adrenaline.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/S03_Claudette_Morel_39a5e22d7c.png",
+    "path": "characters/claudette.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/1190a9449f37bce7729037dcd4e2d472/74843/Claudette_Empathy_c0fcb0df0c.png",
+    "path": "perks/empathy.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/fc8444cc9c7cf231ee71243adb757ac2/74843/Claudette_Botany_Knowledge_c2b56319cf.png",
+    "path": "perks/botany.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/5d6f0f010fe4c04ed94b87af4cf2f0f7/74843/Claudette_Self_Care_9fcddd290a.png",
+    "path": "perks/selfcare.png"
+  },
+  {
+    "url": "https://assets.deadbydaylight.com/S04_Jake_Park_58093f6b6d.png",
+    "path": "characters/jake.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/74d334168d9a4e08e6045a96b9a986a2/74843/Jake_Iron_Will_dda560919e.png",
+    "path": "perks/ironwill.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/0a46b1c94a12ee7f8e1cf3d6c0c30326/74843/Jake_Calm_Spirit_4e528dc060.png",
+    "path": "perks/calm.png"
+  },
+  {
+    "url": "https://deadbydaylight.com/static/ca6c260f82b3ae52ec653ee5513252f1/74843/Jake_saboteur_c6d31c2dd5.png",
+    "path": "perks/saboteur.png"
+  },
+  {
+    "path": "mill.jpg",
+    "url": "https://deadbydaylight.com/static/a0e00be95c15c4c02ae5c7aaa68237d4/4b0d6/macmillan_realm_suffocation_pit_map_63c35e0503.jpg"
+  },
+  {
+    "path": "forest.jpg",
+    "url": "https://deadbydaylight.com/static/1aece22aaa9439e52698f1597953c32b/bb1c4/redforrest_realm_templeofpurgation_1_b016dd81fb.jpg"
+  },
+  {
+    "path": "generators.jpg",
+    "url": "https://deadbydaylight.com/static/4b4a2cc749f4fe4f8b214b9593ba6330/63c38/dbd_platform_generator_survivor_3x_0734c1e5d6.png"
+  },
+  {
+    "path": "hero.jpg",
+    "url": "https://assets.deadbydaylight.com/DBD_Website_Keyart_d3b7a9628d.jpg"
+  },
+  {
+    "path": "mark.png",
+    "source": "参考素材/黎明杀机社区/社区首页参考.png",
+    "note": "用户确认稿内的品牌符号"
+  }
+]

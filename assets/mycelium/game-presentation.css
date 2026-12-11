@@ -1,0 +1,407 @@
+body:has(> main.viewport > form) {
+  margin: 0;
+  background: #18221e;
+}
+body main.viewport:has(> form) {
+  width: min(calc(100% - 32px), 960px);
+  margin: 26px auto 50px;
+  color: #e6e0d5;
+  font: 15px/1.55 system-ui, sans-serif;
+  color-scheme: dark;
+}
+.viewport:has(> form) h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.viewport:has(> form) fieldset {
+  min-width: 0;
+  padding: 9px 14px 14px;
+  border: 1px solid #4d594b;
+  border-radius: 9px;
+  background: #202923;
+}
+.viewport:has(> form) legend { padding: 0 7px; color: #dbc19b; font-weight: 700; }
+.viewport:has(> form) fieldset label { display: inline-block; margin: 4px 10px 4px 0; }
+.viewport:has(> form) :is(button, select, input[type="number"]) {
+  margin: 2px 0;
+  padding: 4px 9px;
+  border: 1px solid #697c60;
+  border-radius: 5px;
+  background: #18241e;
+  color: #f0eddf;
+}
+.viewport:has(> form) button { transition: background-color .18s, border-color .18s; }
+.viewport:has(> form) button:not(:disabled):hover { background: #3b5140; border-color: #b0cc98; }
+.viewport:has(> form) button:disabled { opacity: .5; }
+.viewport:has(> form) #guide { background: #bcd29a; color: #17251c; font-weight: 700; }
+.viewport:has(> form) #guide:hover { background: #d6e7b9; }
+.viewport:has(> form) svg {
+  height: clamp(240px, 40vh, 420px);
+  position: static;
+  border: 1px solid #526851;
+  border-radius: 10px;
+  background-color: #162820;
+  background-image: linear-gradient(#a9d99016 1px, transparent 1px), linear-gradient(90deg, #a9d99016 1px, transparent 1px), radial-gradient(ellipse at center, #294334, transparent 68%);
+  background-size: 24px 24px, 24px 24px, auto;
+  background-position: center;
+}
+.viewport:has(> form) #report { padding: 8px 12px; border-left: 3px solid #b9d191; background: #2b3527; }
+.viewport:has(> form) #finds { color: #bcd9c0; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewport:has(> form) svg line { animation: mycelium-pulse 2.6s ease-in-out infinite alternate; }
+  @keyframes mycelium-pulse {
+    from { filter: drop-shadow(0 0 1px #bade8c); }
+    to { filter: drop-shadow(0 0 4px #dcffa6); }
+  }
+}
+
+/* Surface instruments use the same copper and graphite cues as the field scene. */
+body:has(> main.viewport #game) {
+  --graphite: #252429;
+  --metal: #34343a;
+  --edge: #827a70;
+  --amber: #f0b879;
+  --cyan: #add9d0;
+}
+.viewport:has(#game) .hud-panel {
+  background: linear-gradient(145deg,#333036f5,#1f2427f5);
+  border-color: #9a8a79;
+  border-top: 2px solid #d0ae88;
+  border-radius: 2px;
+}
+.viewport:has(#game) .location {
+  padding: 4px 10px;
+  border-left: 3px solid #f0b879;
+  background: #322a2bd9;
+}
+.viewport:has(#game) .terminal:not(#pda) {
+  background: linear-gradient(160deg,#34313a,#202428 58%);
+  border-color: #b79c7f;
+}
+.viewport:has(#game) .terminal:not(#pda) > header { border-bottom: 2px solid #8b725c; }
+.viewport:has(#game) .didi-icon { border-color: #a3c8b8; box-shadow: inset 0 0 8px #b3e9ca2e; }
+.viewport:has(#game) #mission { color: #ffdfac; }
+.viewport:has(> form) svg line { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewport:has(> form) svg[data-growing="true"] line { animation: mycelium-pulse 2.6s ease-in-out infinite alternate; }
+}
+
+/* Shared sprite and terminal treatment used by the portfolio build. */
+.viewport:has(#game) .mia-preview {
+  background: radial-gradient(ellipse at bottom,#6b777052,transparent 72%), url('./mia.png') 50% 48% / auto 84% no-repeat, #263235;
+  image-rendering: pixelated;
+  border-color: #84928a;
+}
+.viewport:has(#game) .mia-preview::before,
+.viewport:has(#game) .mia-preview::after,
+.viewport:has(#game) .mia-preview > span { display: none; }
+.viewport:has(#game) :is(.pod-status,.stock-controls,.culture-batch,.mining-drawer) {
+  border-left: 2px solid #a58d6d;
+  padding-left: 11px;
+}
+.viewport:has(#game) :is(.pod-terminal,.warehouse-terminal) header { background: #343a3b; }
+.viewport:has(#game) .map-sheet { border-color:#a4b7aa; }
+.viewport:has(#game) :is(.entries,.quickbar) button { border-bottom-color: #b99a74; }
+
+.viewport:has(#game) :is(.terminal:not(#pda),.hud-panel,.location),.viewport:has(>form) fieldset { background:linear-gradient(135deg,#394e54,#24333c 80%); border:2px solid #a9b7aa; box-shadow:inset 0 0 0 2px #27373d,0 3px 0 #52392e; color:#fff1d5; }
+.viewport:has(#game) .location { padding:9px 16px; }
+.viewport:has(#game) .culture-batch { background:#47614d; border-color:#c5dc9a; }
+.viewport:has(>form) svg { background:linear-gradient(#50303033,#532d3277),url('./regolith.jpg') center/cover; }
+
+/* Field HUD and device typography */
+body:has(#game) {
+  --type-xl: 28px; --type-lg: 22px; --type-copy: 18px; --type-ui: 16px; --type-meta: 14px;
+  --gutter: clamp(12px, 1.65vw, 32px);
+  font: var(--type-ui)/1.45 "Microsoft YaHei", system-ui, sans-serif;
+}
+#game { background: #b77652 url('./desert-plains.jpg') var(--desert-pan,50%) 50% / cover no-repeat; }
+#game::before { content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(#271f3524, transparent 30%, transparent 74%, #241c2863); }
+.viewport:has(#game) .location {
+  border:0; box-shadow:none; border-radius:5px;
+  background:linear-gradient(90deg,#38272fdf,#37292ac7 76%,transparent);
+  min-width: min(270px,42vw); padding:10px 22px 10px 12px;
+}
+.viewport:has(#game) .location h1 { font-size: var(--type-ui); text-shadow:1px 2px #3e2530; }
+.viewport:has(#game) .location::after { content:"荒漠平原 · 危险等级 ★☆☆☆☆"; display:block; color:#ffcf98; font-size:var(--type-meta); }
+#coordinates,#clock { font-size:var(--type-meta); }
+.viewport:has(#game) .mission {
+  width:min(340px,37vw); border:1px solid #dda28b; border-radius:6px;
+  background:linear-gradient(150deg,#47323bed,#2f242ef2); box-shadow:0 4px 0 #3b282ac7;
+}
+.viewport:has(#game) #mission { font-size:var(--type-lg); }
+.viewport:has(#game) #guidance { font-size:var(--type-ui); }
+.viewport:has(#game) .scene-actions { top:calc(var(--gutter) + 95px); }
+.viewport:has(#game) #survey,#pod-report { font-size:var(--type-meta); }
+.viewport:has(#game) .scene-feedback {
+  bottom:max(104px, 13vh); padding:5px 11px; border-radius:5px;
+  background:#302833e6; color:#fff1d5;
+}
+.viewport:has(#game) .scene-feedback:has(#selection:empty):has(#harvest:empty){ display:none; }
+.viewport:has(#game) .vital { width: clamp(43px, 3.9vw, 60px); font-size:var(--type-copy); box-shadow:0 2px 5px #392635ad; }
+.viewport:has(#game) .vital span { font: 600 var(--type-meta)/1.2 "Microsoft YaHei", system-ui,sans-serif; }
+.viewport:has(#game) .vital[data-vital="oxygen"] { width:clamp(60px,5.8vw,94px); font-size:var(--type-lg); }
+.viewport:has(#game) .vital[data-vital="hp"] { --vital-color:#ff7e78; }
+.viewport:has(#game) .vital[data-vital="food"] { --vital-color:#ffb16f; }
+.viewport:has(#game) .vital[data-vital="water"] { --vital-color:#68d7fa; }
+.viewport:has(#game) .quickbar {
+  --slot:clamp(35px,4.12vw,70px);
+  padding:5px; gap:4px; border-radius:8px; background:#352835a3;
+}
+.viewport:has(#game) .quickbar button {
+  width:var(--slot); height:var(--slot); padding:4px;
+  border:1px solid #a18b84; border-radius:6px; background:#392e38ed; color:#fff1d5;
+}
+.viewport:has(#game) .quickbar button::before {
+  content:attr(data-slot); position:absolute; top:0; left:4px; font-size:var(--type-meta); line-height:1;
+}
+.viewport:has(#game) .quickbar button[data-current] { outline:2px solid #abeaf5; outline-offset:1px; box-shadow:0 0 14px #70ddeb42; }
+.viewport:has(#game) .quickbar button:disabled img { opacity:.48; }
+.viewport:has(#game) .quickbar .item-icon { width:86%; height:86%; object-fit:contain; image-rendering:auto; }
+.viewport:has(#game) .quickbar output { position:absolute; right:3px; bottom:0; color:#fff1d5; font-size:var(--type-meta); }
+.viewport:has(#game) .entries { flex-wrap:wrap; justify-content:flex-end; max-width:min(23vw,330px); }
+.viewport:has(#game) .entries button { border-radius:6px; border:1px solid #d3b5a5; background:#392e36f5; }
+.viewport:has(#game) #pda-open { background:#31474df5; border-color:#a5d9d3; color:#fff8e5; font-size:var(--type-ui); font-weight:750; }
+.viewport:has(#game) .terminal:not(#pda) { border-radius:12px; font-size:var(--type-ui); }
+.viewport:has(#game) .terminal h2 { font-size:var(--type-lg); }
+.viewport:has(#game) .terminal .item-icon { object-fit:contain; }
+.viewport:has(#game) .mia-preview { background:radial-gradient(ellipse,#60727280,transparent 67%),url('./mia-front.svg') 50% 55% / auto 90% no-repeat,#24373d; min-height:156px; }
+#didi-dialogue {
+  position:absolute; z-index:3; left:50%; bottom:clamp(115px,19vh,172px); transform:translateX(-50%);
+  width:min(620px,88vw); display:grid; grid-template-columns:58px 1fr; gap:14px;
+  padding:14px; border:1px solid #b1d6d4; border-radius:8px;
+  background:#263842fa; box-shadow:0 4px 0 #221e29b0; color:#fff0d8;
+}
+#didi-dialogue img { width:54px; margin-top:6px; }
+#didi-dialogue p { margin-top:5px; font-size:var(--type-copy); }
+#didi-dialogue strong { font-size:var(--type-meta); color:#c5eff0; }
+#didi-dialogue footer { display:flex; gap:6px; justify-content:end; margin-top:8px; }
+@media (max-width: 1000px) {
+  .viewport:has(#game) .quickbar { bottom:calc(var(--gutter) + 50px); }
+}
+@media (max-width: 650px) {
+  .viewport:has(#game) .mission { width:min(215px,49vw); }
+  .viewport:has(#game) .location { min-width:0; max-width:44vw; }
+  .viewport:has(#game) .entries { max-width:44vw; }
+  .viewport:has(#game) .vital span { font-size:11px; }
+  .viewport:has(#game) #pda-open span { display:none; }
+}
+
+.desert-prologue {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0;
+  border:0; color:#fff2d8; background:#151425; overflow:hidden;
+  font:18px/1.65 "Microsoft YaHei", system-ui,sans-serif;
+}
+.desert-prologue::backdrop { background:transparent; }
+.prologue-art { position:absolute; inset:0; overflow:hidden; background:radial-gradient(ellipse at 51% 50%,#463352,#151323 69%); }
+.prologue-art::before {
+  content:""; position:absolute; inset:0; opacity:.43;
+  background-image:radial-gradient(circle at 45px 30px,#f4e1c9 1px,transparent 2px),radial-gradient(circle at 95px 95px,#a1c4ea 1px,transparent 2px);
+  background-size:127px 101px,179px 133px;
+}
+.prologue-art i,.prologue-art b { position:absolute; display:block; }
+[data-shot="planet"] .prologue-art i {
+  width:min(52vw,510px); aspect-ratio:1; left:50%; top:43%; border-radius:50%;
+  background:repeating-linear-gradient(143deg,#8e625b 0 12px,#ab8069 13px 23px,#695256 24px 32px);
+  box-shadow:inset -34px -21px 63px #242034,inset 7px 7px 24px #f4b187,0 0 60px #ac7d664f;
+  animation:approach 9s linear both;
+}
+@keyframes approach { from{ transform:translate(-50%,-55%) scale(.86) } to{ transform:translate(-50%,-51%) scale(1.12) } }
+.prologue-art svg { opacity:0; }
+[data-shot="culture"] .prologue-art { background:radial-gradient(ellipse,#4a6650,#101e23 68%); }
+[data-shot="culture"] svg { position:absolute; inset:12% 20%; width:60%; height:58%; opacity:1; border:3px solid #aac9ac8a; border-radius:40px; background:#76805733; }
+[data-shot="culture"] path { fill:none; stroke:#eff4ae; stroke-width:3; stroke-linecap:round; stroke-dasharray:1100; animation:filaments 9s linear both; }
+@keyframes filaments { from { stroke-dashoffset:1100; } to { stroke-dashoffset:0; } }
+[data-shot="flight"] .prologue-art i,[data-shot="entry"] .prologue-art i {
+  top:10%; left:50%; width:min(36%,330px); height:57%;
+  background:url('./buildings/pod.png') center/contain no-repeat;
+  animation:approach-flight 7s ease-out both;
+}
+@keyframes approach-flight { from{transform:translate(-80%,-45%) scale(.5)} to{transform:translate(-50%,2%) scale(1.02)} }
+[data-shot="entry"] .prologue-art { background:linear-gradient(#211b3990,#49271b65),url('./desert-plains.jpg') center/cover; }
+[data-shot="entry"] .prologue-art i { filter:drop-shadow(0 0 17px #f28749); }
+[data-shot="blackout"] .prologue-art { background:#080910; }
+[data-shot="blackout"] .prologue-art::before { opacity:0; }
+[data-shot="blackout"] .prologue-art i { inset:15% 38% 31%; background:url('./didi.png') center/contain no-repeat; animation:didi-boot 4s ease-out both; }
+@keyframes didi-boot { from{opacity:0;filter:blur(9px)} to{opacity:1;filter:none} }
+.prologue-copy { position:absolute; left:50%; bottom:clamp(88px,15vh,150px); transform:translateX(-50%); width:min(720px,88vw); padding:14px 20px; background:#181725e8; border-left:3px solid #eda66d; }
+.prologue-copy span { font-size:14px; color:#f8b687; }
+.prologue-copy h1 { font-size:28px; }
+.prologue-actions { position:absolute; display:flex; flex-wrap:wrap; gap:6px; bottom:16px; right:18px; }
+.prologue-actions button { font-size:16px; border:1px solid #a99188; padding:7px 11px; }
+[data-shot="wake"].desert-prologue { background:transparent; animation:wake-focus 2.35s both; }
+[data-shot="wake"] :is(.prologue-art,.prologue-copy,.prologue-actions) { display:none; }
+[data-shot="wake"]::before,[data-shot="wake"]::after { content:""; position:absolute; left:0; right:0; height:51%; background:#050507; animation:wake-lid 2.35s both; }
+[data-shot="wake"]::before { top:0; transform-origin:top; }
+[data-shot="wake"]::after { bottom:0; transform-origin:bottom; }
+@keyframes wake-lid { 0%,13%{transform:scaleY(1)} 38%{transform:scaleY(.55)} 46%{transform:scaleY(.98)} 100%{transform:scaleY(0)} }
+@keyframes wake-focus { 0%,35%{backdrop-filter:blur(10px)} 100%{backdrop-filter:blur(0)} }
+@media (prefers-reduced-motion:reduce) {
+  .prologue-art * { animation:none!important; }
+  [data-shot="planet"] .prologue-art i,[data-shot="entry"] .prologue-art i,[data-shot="flight"] .prologue-art i { transform:translateX(-50%); }
+}
+.viewport:has(#game) .quickbar .item-icon { width:100%; height:100%; max-height:calc(var(--slot) - 12px); object-fit:contain; }
+#didi-dialogue p { min-height:2.9em; }
+.desert-prologue .prologue-actions button { color:#fff2d8; background:#2d293a; border-radius:4px; cursor:pointer; }
+.desert-prologue .prologue-actions button:hover { background:#574153; }
+/* Frame the nearby field; the distant mesas stay on the horizon. */
+#game { background-position:var(--desert-pan,50%) 83%; background-size:max(116vw,206vh) auto; }
+
+/* V2 field HUD: all terrain is drawn by the camera in the Phaser canvas. */
+#game { background:#a77255; }
+#game::before { content:none; }
+#game canvas { image-rendering:pixelated; }
+.viewport:has(#game) .vital-hud { top:calc(var(--gutter) + 95px); bottom:auto; }
+.viewport:has(#game) #vitals { display:grid; gap:5px; width:clamp(150px,15vw,215px); padding:9px 10px; border:1px solid #c4a08b; border-radius:5px; background:#292730eb; }
+.viewport:has(#game) #vitals::before { content:"MIA / 探索者"; display:block; padding:3px 0 4px 39px; font-weight:750; color:#fff2dc; background:url('./v2/mia/heat/south.png') 0 42% / 29px auto no-repeat; }
+.viewport:has(#game) .vital[data-vital] { width:auto; position:relative; display:grid; grid-template-columns:38px 1fr 28px; align-items:center; gap:5px; aspect-ratio:auto; border-radius:0; text-align:left; box-shadow:none; font:700 var(--type-meta)/1.3 system-ui,sans-serif; background:none; }
+.viewport:has(#game) .vital::before { content:""; grid-column:2; grid-row:1; height:7px; border-radius:1px; background:linear-gradient(to right,var(--vital-color) var(--level),#51454f var(--level)); }
+.viewport:has(#game) .vital span { grid-column:1; grid-row:1; }
+.viewport:has(#game) .vital strong { grid-column:3; grid-row:1; text-align:right; }
+.viewport:has(#game) #notice:not(:empty) { max-width:215px; margin:0 0 5px; font-size:var(--type-meta); }
+.viewport:has(#game) .scene-actions { display:none; }
+.viewport:has(#game) .scene-feedback { visibility:hidden; }
+.viewport:has(#game) .mission { width:min(290px,34vw); max-height:54vh; overflow:auto; }
+.viewport:has(#game) .mission #pod-report { display:none; }
+.viewport:has(#game) .mission #survey-list { overflow-wrap:anywhere; }
+#field-map-open { display:grid; grid-template-columns:1fr; gap:2px; justify-items:start; margin:7px 0 0 auto; padding:4px; font-size:var(--type-meta); color:#efe2cc; }
+#field-minimap { display:block; width:clamp(84px,10vw,146px); height:auto; image-rendering:pixelated; }
+.viewport:has(#game) .quickbar { --slot:clamp(43px,4.2vw,67px); }
+.viewport:has(#game) #settings-open { min-width:44px; font-size:22px; line-height:1; }
+.field-weather { position:absolute; bottom:var(--gutter); left:var(--gutter); padding:6px 10px; border:1px solid #c4a08b; background:#292730eb; border-radius:5px; color:#f2ddbb; font-size:var(--type-meta); pointer-events:none; }
+#field-target { position:absolute; z-index:2; transform:translateX(-50%); max-width:min(310px,62vw); padding:5px 8px; text-align:center; color:#fff2d6; background:#251e31e8; border:1px solid #d8a882; border-radius:4px; font-size:var(--type-meta); pointer-events:none; }
+#field-toast { position:absolute; z-index:3; left:50%; bottom:calc(var(--gutter) + 84px); transform:translateX(-50%); display:flex; align-items:center; gap:11px; width:max-content; max-width:min(600px,85vw); padding:9px 14px; color:#fdf3de; background:#29343de8; border:1px solid #b6d2c5; border-radius:5px; font-size:var(--type-ui); pointer-events:none; }
+#field-toast img { flex:none; width:32px; height:32px; object-fit:contain; }
+.viewport:has(#game) .mia-preview { background:radial-gradient(ellipse,#7d8d8a40,transparent 70%),#29393e; display:grid; place-items:center; }
+.mia-preview img { display:block; width:auto; max-height:160px; height:90%; object-fit:contain; image-rendering:pixelated; }
+#quick-assignment { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+.field-menu { color:#fff0d9; background:#292f3b; border:1px solid #dbc2a1; border-radius:9px; padding:25px; width:min(490px,90vw); }
+.field-menu h2 { font-size:var(--type-xl); }
+.field-menu p { margin:.6em 0 1em; font-size:var(--type-ui); }
+.field-menu button { margin:3px; border-radius:5px; }
+.field-menu::backdrop { background:#14111add; }
+#field-death::backdrop { animation:death-lids 1.8s ease-in both; background:linear-gradient(#08070d 48%,transparent 48% 52%,#08070d 52%) 50% 50% / 100% 100% no-repeat,#110821a0; }
+#field-death { animation:failure-message 2.35s both; }
+@keyframes death-lids { 0%{background-size:100% 0} 100%{background-size:100% 112%} }
+@keyframes failure-message { 0%,75%{opacity:0;transform:translateY(8px)} 100%{opacity:1;transform:none} }
+@media(max-width:850px){
+  .viewport:has(#game) .vital-hud { top:calc(var(--gutter) + 105px); }
+  .viewport:has(#game) .mission { width:min(245px,43vw); }
+}
+@media(prefers-reduced-motion:reduce){#field-death,#field-death::backdrop{animation:none}}
+[data-shot="landing"] .prologue-art { background:url('./desert-plains.jpg') center 67% / cover; animation:landing-impact 5s ease-out both; }
+[data-shot="landing"] .prologue-art i {
+  left:48%; top:12%; width:33%; height:58%; background:url('./buildings/pod.png') center / contain no-repeat;
+  animation:landing-pod 5s both;
+}
+[data-shot="flight"] .prologue-art b,[data-shot="entry"] .prologue-art b,[data-shot="landing"] .prologue-art b {
+  top:49%; left:45%; width:6px; height:5px;
+  background:#fff3be; box-shadow:-19px -16px #e88f54,28px 17px #ffbc7b,61px 11px #ffe3a0,-38px 20px #f8a259,88px 41px #ffa25c;
+  animation:ship-sparks .72s steps(4,end) infinite;
+}
+[data-shot="landing"] .prologue-art::after {
+  content:"";position:absolute;inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at center 68%,#fee7ac 0%,#b5723d9d 27%,transparent 51%);
+  animation:landing-dust 5s ease-out both;
+}
+@keyframes landing-pod { 0%{transform:translate(-18%,-60%) scale(.72)} 46%{transform:translate(0,18%) scale(1)} 50%{transform:translate(0,15%) scale(1)} 60%,100%{transform:translate(0,18%) scale(1)} }
+@keyframes landing-dust { 0%,44%{opacity:0;transform:scale(.6)} 48%{opacity:.8} 95%,100%{opacity:0;transform:scale(1.25)} }
+@keyframes landing-impact { 0%,44%,56%,100%{transform:none} 46%,52%{transform:translate(4px,5px) scale(1.02)} 49%{transform:translate(-5px,-4px) scale(1.02)} }
+@keyframes ship-sparks { 0%,100%{opacity:0;transform:translateX(8px)} 25%{opacity:.9} 80%{opacity:0;transform:translate(-29px,16px)} }
+@media(prefers-reduced-motion:reduce){[data-shot="landing"] .prologue-art,[data-shot="landing"] .prologue-art::after{animation:none}}
+.viewport:has(#game) #quick-collect { order:-1; }
+.viewport:has(#game):has(#panel-layer:not([hidden])) .vital-hud { z-index:3; }
+.viewport:has(#game) .entries { max-width:none; gap:5px; }
+.viewport:has(#game) #settings-open,.viewport:has(#game) #pda-open { min-height:42px; }
+.pod-module[data-state="repairing"] .pod-module-icon { animation:repair-glow .65s steps(3,end) infinite alternate; }
+@keyframes repair-glow { to{box-shadow:0 0 12px #c3e8fa;filter:brightness(1.7); } }
+@media (max-width:650px) {
+  .viewport:has(#game) .entries { max-width:44vw; }
+  .viewport:has(#game) .vital-hud { pointer-events:none; }
+}
+.field-sound { display:grid; gap:7px; margin-bottom:12px; }
+.field-sound label { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:10px; }
+.field-sound input { width:100%; min-height:28px; }
+.my-demo-continue { display:inline-flex; gap:8px; align-items:center; width:max-content; padding:8px 12px; border:1px solid #b5d3b3; border-radius:6px; background:#263a3d; color:#fff4d8; }
+
+/* Separate, reusable hull states and aerospace effects for SP-01. */
+[data-shot="blackout"] .prologue-art i { background-image:url('./v3/didi/south.png'); }
+.didi-icon { background:url('./v3/didi/south.png') center/contain no-repeat !important; box-shadow:none !important; border:0 !important; width:27px; height:27px; }
+.didi-icon::before { content:none; }
+.flight-stage,.flight-stage>span,.prologue-art .flight-effect { position:absolute; }
+.flight-stage { display:none; width:min(37vw,346px); aspect-ratio:.88; left:50%; top:11%; transform:translateX(-50%); image-rendering:pixelated; }
+.flight-stage>span { inset:0; background:center/contain no-repeat; }
+.flight-hull { background-image:url('./v3/flight/sp01-sealed.png') !important; }
+.flight-damage { background-image:url('./v3/flight/sp01-damaged.png') !important; }
+.flight-deployed { background-image:url('./buildings/pod.png') !important; }
+.flight-damage,.flight-deployed { opacity:0; }
+.prologue-art .flight-effect { width:32%; height:auto; aspect-ratio:1; opacity:0; pointer-events:none; }
+:is([data-shot="flight"],[data-shot="entry"],[data-shot="landing"]) .prologue-art > :is(i,b) { display:none; }
+:is([data-shot="flight"],[data-shot="entry"],[data-shot="landing"]) .flight-stage { display:block; }
+[data-shot="flight"] .flight-stage { animation:flight-pass 9s linear both; }
+[data-shot="flight"] .flight-damage { animation:hull-failure 9s linear both; }
+[data-shot="flight"] .flight-hull { animation:hull-intact 9s linear both; }
+[data-shot="flight"] .fx-thrust { opacity:.86; left:34%; top:88%; width:32%; transform-origin:50% 0; animation:thrust-flicker .28s steps(3,end) infinite alternate; }
+[data-shot="flight"] .fx-smoke,[data-shot="flight"] .fx-spark { animation:flight-fault 9s linear both; }
+[data-shot="entry"] .flight-stage { animation:flight-entry 7s ease-in both; }
+:is([data-shot="entry"],[data-shot="landing"]) .flight-hull { opacity:0; }
+[data-shot="entry"] .flight-damage { opacity:1; }
+[data-shot="entry"] .fx-friction { inset:2% -14%; width:128%; opacity:.88; animation:friction-flicker .28s steps(2,end) infinite alternate; }
+[data-shot="entry"] .fx-smoke,[data-shot="entry"] .fx-spark { opacity:.74; animation:friction-flicker .53s steps(3,end) infinite alternate; }
+:is([data-shot="flight"],[data-shot="entry"]) .fx-smoke { left:70%; top:20%; width:51%; }
+:is([data-shot="flight"],[data-shot="entry"]) .fx-spark { left:74%; top:38%; }
+[data-shot="landing"] .flight-stage { animation:drop-sp01 5s ease-in-out both; }
+[data-shot="landing"] .flight-damage { animation:landing-folded 5s steps(1,end) both; }
+[data-shot="landing"] .flight-deployed { animation:landing-deployed 5s steps(1,end) both; transform-origin:50% 88%; transform:scale(1.13); }
+[data-shot="landing"] .fx-flash { left:34%; top:73%; width:32%; animation:impact-flash 5s both; }
+[data-shot="landing"] .fx-dust { left:0; top:54%; width:110%; animation:impact-dust 5s both; }
+[data-shot="landing"] .fx-debris { left:21%; top:69%; width:60%; animation:impact-dust 5s both; }
+@keyframes flight-pass { from{transform:translate(-87%,-9%) scale(.64) rotate(-11deg)} to{transform:translate(-35%,7%) scale(.96) rotate(4deg)} }
+@keyframes hull-intact { 0%,62%{opacity:1} 63%,100%{opacity:0} }
+@keyframes hull-failure { 0%,62%{opacity:0} 63%,100%{opacity:1} }
+@keyframes flight-fault { 0%,62%,70%,84%{opacity:0} 64%,74%,89%,100%{opacity:.84} }
+@keyframes thrust-flicker { to{ transform:scale(.9,1.14); opacity:.58; } }
+@keyframes flight-entry { from{transform:translate(-85%,-28%) scale(.68) rotate(18deg)} to{transform:translate(-34%,39%) scale(.86) rotate(8deg)} }
+@keyframes friction-flicker { to{ opacity:.38; filter:brightness(1.27); } }
+@keyframes drop-sp01 { 0%{transform:translate(-67%,-37%) scale(.75) rotate(9deg)} 48%{transform:translate(-50%,28%) scale(.95)} 54%,100%{transform:translate(-50%,28%) scale(.93)} }
+@keyframes landing-folded { 0%,58%{opacity:1} 59%,100%{opacity:0} }
+@keyframes landing-deployed { 0%,58%{opacity:0} 59%,100%{opacity:1} }
+@keyframes impact-flash { 0%,46%,55%,100%{opacity:0} 49%{opacity:.95} }
+@keyframes impact-dust { 0%,46%{opacity:0;transform:scale(.45)} 56%{opacity:.8} 100%{opacity:0;transform:scale(1.38)} }
+@media(prefers-reduced-motion:reduce){
+  .flight-stage { transform:translateX(-50%); animation:none!important; }
+  [data-shot="entry"] .flight-damage,[data-shot="landing"] .flight-deployed { opacity:1; }
+}
+
+
+
+#pda .mia-preview { display:grid; background:radial-gradient(ellipse,#64787870,transparent 70%); }
+#pda .mia-preview img[hidden] { display:none; }
+#pda .fabrication-layout:not([hidden]) { grid-template-columns:minmax(0,54fr) minmax(0,46fr); }
+#pda #field-catalog { display:block; min-width:0; }
+#catalog-category { min-height:40px; margin-left:8px; font-size:16px; color:#f1e5ce; background:#25343b; border:1px solid #8aa0a4; }
+#catalog-items { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:7px; margin-top:10px; }
+#pda .catalog-item { min-height:86px; margin:0; padding:4px; display:grid; align-content:center; justify-items:center; background:#485b64; font-size:14px; }
+#pda .catalog-item[hidden] { display:none; }
+#pda .catalog-item[aria-pressed=true] { box-shadow:inset 0 -2px var(--amber); background:#514c3d; }
+#pda .catalog-item .item-icon { width:52px;height:52px;object-fit:contain; }
+#pda .catalog-item b { font:700 34px/52px monospace; color:#abbcbd; }
+#pda :is(#catalog-icon,#fabrication-icon) { display:grid; place-items:center; font-size:34px; width:82px; height:82px; background:#25343b; border-radius:6px; }
+#pda :is(#catalog-icon,#fabrication-icon) .item-icon { width:68px;height:68px; }
+#pda #fabrication-condition { font-size:16px; }
+#pda #catalog-meta { color:var(--cyan); }
+#pda #craft-item { width:100%; }
+@media (max-width:780px) {
+  #pda .fabrication-layout:not([hidden]) { grid-template-columns:1fr; }
+}
+
+.atlas-preview { position:relative; height:100vh; overflow:hidden; color:#fff0dd; background:#302a33 }
+.atlas-preview canvas { display:block; width:100%; height:100%; touch-action:none; image-rendering:pixelated }
+.atlas-preview header,.atlas-preview nav,.atlas-preview output,.atlas-preview aside { position:absolute; background:#221d2bea; border:1px solid #bfab8c; border-radius:6px; padding:9px 13px }
+.atlas-preview header { left:16px; top:16px }
+.atlas-preview header p { margin:4px 0; color:#ead3b5 }
+.atlas-preview nav { top:16px; right:16px; display:flex; gap:4px; padding:5px }
+.atlas-preview nav a { color:#fff0dd; padding:5px 8px }
+.atlas-preview nav a[aria-current] { background:#6d4b45; border-radius:3px }
+.atlas-preview output { bottom:18px; left:50%; transform:translateX(-50%); text-align:center; width:max-content; max-width:85% }
+.atlas-preview aside { right:16px; bottom:18px; width:106px; padding:4px; pointer-events:none }
+.atlas-preview aside img { display:block; width:100% }
+body:has(.atlas-preview) { margin:0; overflow:hidden; font:15px system-ui,sans-serif }
+@media(max-width:680px){.atlas-preview header p{display:none}.atlas-preview aside{display:none}.atlas-preview nav{top:62px}}
+.viewport:has(#game) #vitals::before { background-image:url('./atlas/mia/standard/south.png') }

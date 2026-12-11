@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 184" width="266" height="184">
+<defs><linearGradient id="dome" x2="1" y2="1"><stop stop-color="#bbbd83"/><stop offset=".5" stop-color="#697765"/><stop offset="1" stop-color="#48505b"/></linearGradient><linearGradient id="wing" x2="1" y2="1"><stop stop-color="#f2cd9e"/><stop offset="1" stop-color="#9d6955"/></linearGradient><pattern id="mesh" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 16 12 0l12 16H0M0 0h24" fill="none" stroke="#f3cf9d" stroke-width="1.2" opacity=".72"/></pattern></defs>
+<ellipse cx="133" cy="159" rx="120" ry="18" fill="#493039" opacity=".48"/>
+<path d="m18 144 37-18h157l35 19-20 22-55 11H89l-52-12z" fill="#694647" stroke="#543842" stroke-width="4"/>
+<path d="M30 145q12-48 50-65 20-12 53-12 33 0 55 13 40 15 49 64l-22 11-37 6H90l-39-5z" fill="url(#dome)" stroke="#9c775e" stroke-width="3"/>
+<path d="M30 145q12-48 50-65 20-12 53-12 33 0 55 13 40 15 49 64l-22 11-37 6H90l-39-5z" fill="url(#mesh)"/>
+<g fill="none" stroke="#ebba8a" stroke-width="2.4"><path d="M53 153q16-81 80-86 58 7 77 88M82 161q10-87 51-94 32 9 46 93M133 68v88M44 122q86-37 176 0M35 140q99-21 196 0"/></g>
+<path d="m119 98 5-41 4-9h12l6 9 5 41-11 17h-12z" fill="#9b6b59" stroke="#5a4148" stroke-width="4"/>
+<path d="M133 29c30-8 95 2 122 18l4 8c-25 12-88 23-126 23C87 76 31 66 8 55l3-8c28-15 75-25 122-18Z" fill="url(#wing)" stroke="#74514f" stroke-width="3"/>
+<path d="M15 51c69-7 136-11 235-1-30 13-80 20-118 20S48 65 15 51Z" fill="#5d5558"/>
+<g fill="none" stroke="#f4d2a0" stroke-width="1.5"><path d="M25 50 132 36l106 13-106 17ZM55 47l77 19 72-20M82 42l50 24 43-25M100 39l32 27 24-29M34 54l69-9 128 7"/></g>
+<path d="M114 39q3-17 17-18 15 1 22 18l-18 6z" fill="#b6c28c" stroke="#edc899" stroke-width="2"/>
+<path d="M134 20V10h2v10M131 9h6v5h-6z" fill="#ffdfa4"/>
+<path d="M118 161v-19l6-7h20l7 8v18z" fill="#72514a" stroke="#ecc08a" stroke-width="3"/><path d="M127 147h14v14h-14z" fill="#f4b866"/>
+<path d="M118 164h33m-36 5h39M46 155h17m144-3h18" stroke="#deb48e" stroke-width="2"/>
+</svg>

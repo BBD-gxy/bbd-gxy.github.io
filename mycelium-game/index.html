@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>菌丝计划 · 荒漠平原</title>
+    <script type="module" crossorigin src="./assets/index-DMaclr2T.js"></script>
+    <link rel="stylesheet" href="../assets/mycelium/game-presentation.css">
+  </head>
+  <body>
+    <main class="viewport">
+      <div id="game" aria-label="荒漠平原探索场景" aria-label="荒漠平原地图"></div>
+      <header class="location">
+        <h1>XYNB1228 / 荒漠平原</h1>
+        <span id="coordinates">正在进入地表…</span>
+      </header>
+      <aside class="mission hud-panel" aria-label="DIDI 任务引导">
+        <div class="mission-header"><span class="didi-icon" aria-hidden="true"></span><span>DIDI</span><span id="clock"></span></div>
+        <button id="field-map-open" type="button" aria-label="打开地表地图"><span>区域地图</span><canvas id="field-minimap" width="146" height="90"></canvas></button><strong id="mission"></strong>
+        <p id="guidance" role="status"></p><button id="contact">联系 DIDI</button>
+        <button id="inspect" hidden>检查生存舱</button><output id="pod-report"></output>
+        <section id="survey" hidden aria-label="地下勘探">
+          <p id="survey-signal"></p>
+          <p class="survey-records">已探明 <span id="survey-list">暂无记录</span></p>
+        </section>
+      </aside><section id="didi-dialogue" aria-label="DIDI 对话" hidden><img src="../assets/mycelium/v3/didi/south.png" alt=""><div><strong>DIDI / 伴航联络</strong><p role="status"></p><footer><button type="button" data-next>下一句</button><button type="button" data-skip>跳过</button></footer></div></section>
+      <section class="vital-hud" aria-label="生存状态">
+        <p id="notice" role="status"></p>
+        <div id="vitals"></div>
+      </section>
+      <div class="scene-feedback">
+        <output id="selection"></output>
+        <p id="harvest"></p>
+      </div>
+      <div class="quickbar" aria-label="快捷物品栏">
+        <button id="quick-repair" title="查看物质修复器"></button>
+        <button id="quick-collect" title="查看多功能采集器"></button>
+        <button id="ration"><span id="ration-label">食用口粮</span></button>
+        <button id="bottle"><span id="bottle-label">饮用水</span></button>
+      </div>
+      <div class="scene-actions"><button id="pod">出舱</button><button id="pause">暂停</button><button id="restart" hidden>重新开始</button></div>
+      <nav class="entries" aria-label="设备及游戏操作">
+        <button id="repair-open" data-open="repair-panel">舱内设备</button>
+        <button id="warehouse-open" data-open="warehouse">仓库</button>
+        <button id="mining-open" hidden aria-expanded="false" aria-controls="mining">建造与采矿</button>
+        <button id="pda-open" data-open="pda" aria-keyshortcuts="Tab">PDA <span>个人终端</span> <kbd>Tab</kbd></button><button id="settings-open" type="button" aria-keyshortcuts="Escape" aria-label="设置与暂停">⚙</button>
+      </nav>
+      <section id="mining" class="mining-drawer hud-panel" hidden aria-label="平原采矿单元"><header><h2>平原采矿单元</h2><button id="mining-close" aria-label="关闭建造与采矿">关闭</button></header><p>携带普通建材，在已探明矿藏附近点击空地预览。</p><button id="build">建设采矿单元（4 建材）</button> <span id="site-status"></span>
+      <div id="equipment" hidden><button id="preview-trunk">预览至生存舱的主干</button> <button id="start-trunk" disabled>确认施工</button><p id="unit-status"></p><select id="ore-site" aria-label="已探明矿藏"></select> <button id="equip">配置地下设备（2 建材）</button> <button id="deploy">部署原始菌丝</button> <button id="connect-local">连接根节点</button> <label>勘探方向 <select id="heading"><option>北</option><option>东</option><option>南</option><option>西</option></select></label> <button id="guide-growth">引导勘探</button> <button id="stop-growth">停止扩张</button> <button id="toggle-device">暂停设备</button> <output id="device-status"></output> <label>生长分支 <select id="growth-branch"></select></label> <button id="prune-growth">修剪所选分支</button></div><output id="build-result"></output></section>
+      <div id="panel-layer" class="panel-layer" hidden>
+        <section id="pda" class="terminal" hidden role="dialog" aria-labelledby="pda-title">
+          <header><h2 id="pda-title">G-STAR / <span>PORTABLE DATA ASSISTANT</span></h2><span class="pda-online">PDA-02 · 在线</span><button data-close aria-label="关闭 PDA">×</button></header>
+          <nav class="pda-tabs" aria-label="PDA 页面">
+            <button data-page="inventory">物资管理</button>
+            <button data-page="culture-page">菌种培养</button>
+            <button data-page="fabrication-page">物品解锁</button>
+            <button data-page="map-page">地表地图</button>
+          </nav>
+          <div class="terminal-body">
+            <section id="inventory" class="inventory-layout" aria-label="物资管理">
+              <section><h3>随身背包</h3><div id="bag" class="item-grid"></div><p id="bag-empty" hidden>背包为空</p></section>
+              <aside class="equipment-column">
+                <section><h3>随身装备</h3>
+                  <div class="equipment-preview">
+                    <div class="mia-preview" aria-hidden="true"><img data-portrait="standard" alt=""><img data-portrait="cold" alt="" hidden><img data-portrait="heat" alt="" hidden></div>
+                    <div id="pda-tools" class="tool-list"></div>
+                  </div>
+                  <p class="equipment-caption">MIA · 随身工具及防护</p>
+                </section>
+                <section class="item-detail" aria-label="选中物品">
+                  <h3 id="item-name"></h3>
+                  <p id="item-quantity"></p><p id="item-use"></p>
+                  <div id="quick-assignment" hidden><span></span><button id="quick-assign" type="button">放入快捷栏</button></div><button id="use-item" class="primary" hidden>使用</button>
+                </section>
+              </aside>
+            </section>
+            <section id="culture-page" class="culture-layout" hidden aria-label="菌种培养">
+              <nav class="culture-selector" aria-label="选择菌种">
+                <h3>菌种培养档案</h3>
+                <button id="select-core" data-culture="C01" aria-pressed="true"><span>核心菌种</span><small id="core-state"></small></button>
+                <button id="select-original" data-culture="C02" aria-pressed="false"><span>原始菌丝</span><small id="culture-unlock"></small></button>
+                <div class="culture-unknown"><span aria-hidden="true">?</span><span>未知菌种<small>尚未获得</small></span></div>
+                <div class="culture-unknown"><span aria-hidden="true">?</span><span>未知菌种<small>尚未获得</small></span></div>
+              </nav>
+              <div id="cultivation" class="culture-detail">
+                <div id="culture-recipes"></div>
+                <section class="culture-batch" aria-label="培养任务">
+                  <div><h3>当前培养任务</h3><p id="culture-batch-state"></p></div>
+                  <progress id="culture-progress" aria-label="原始菌丝培养进度" hidden></progress>
+                </section>
+              </div>
+            </section>
+            <section id="fabrication-page" class="fabrication-layout" hidden aria-label="物品解锁">
+              <section id="field-catalog" aria-label="物品发现记录"><label>物品分类 <select id="catalog-category"></select></label><div id="catalog-items"></div></section><nav id="fabrication" hidden aria-label="按类别查看可制作物品"></nav>
+              <section class="fabrication-detail" aria-label="选中配方">
+                <section id="catalog-detail" hidden><div class="fabrication-title"><span id="catalog-icon"></span><h3 id="catalog-name"></h3></div><p id="catalog-description"></p></section><section id="catalog-recipe" hidden><p id="catalog-meta"></p><div class="fabrication-title"><span id="fabrication-icon"></span><h3 id="fabrication-name"></h3></div>
+                <div id="fabrication-formula"></div>
+                <p id="fabrication-condition"></p>
+                <button id="craft-item" class="primary" hidden>制作</button>
+                <output id="production-status" role="status"></output></section>
+              </section>
+            </section>
+            <section id="map-page" class="surface-map-page" hidden aria-label="地表地图">
+              <div class="map-board" tabindex="0" aria-label="荒漠平原地图，可滚动查看放大范围">
+                <div class="map-sheet">
+                  <canvas id="surface-map" aria-hidden="true"></canvas>
+                  <div id="map-points" aria-label="地图对象"></div>
+                  <span id="map-player" aria-hidden="true">MIA</span>
+                </div>
+              </div>
+              <aside class="map-details">
+                <h3>荒漠平原</h3>
+                <div class="map-zoom" aria-label="地图缩放">
+                  <button type="button" id="map-zoom-out" aria-label="缩小地图" disabled>−</button>
+                  <output id="map-scale" aria-label="地图比例">100%</output>
+                  <button type="button" id="map-zoom-in" aria-label="放大地图">+</button>
+                </div>
+                <p id="map-position"></p>
+                <h3 id="map-selection">选择地图对象</h3>
+                <p id="map-coordinates"></p>
+                <button id="map-target" hidden></button>
+                <div class="map-legend" aria-label="图例"><span>● 地表资源</span><span>■ 已建设建筑</span><span>◇ 目标标记</span></div>
+                <div id="map-targets" aria-label="已标记目标"></div>
+              </aside>
+            </section>
+          </div>
+          <footer class="terminal-footer"><span id="pda-oxygen"></span><span id="pda-hp"></span><span id="pda-food"></span><span id="pda-water"></span><span id="pda-environment"></span><span class="pda-exit-hint">Esc / Tab 关闭</span></footer>
+        </section>
+        <section id="repair-panel" class="terminal pod-terminal" hidden role="dialog" aria-labelledby="repair-title">
+          <header><h2 id="repair-title">LIFE POD / 生存舱设备</h2><button data-close>关闭</button></header>
+          <section id="repair" class="terminal-body" hidden>
+            <div class="pod-status"><span>设备检查</span><p id="repair-hint"></p></div>
+            <div id="repair-modules" class="pod-modules"></div>
+            <section class="pod-support" aria-label="生命保障及仓库">
+              <p>基础生命保障正常 · 舱内可补氧</p>
+              <button id="pod-warehouse" data-open="warehouse">打开仓库</button>
+            </section>
+          </section>
+          <footer class="warehouse-footer"><span>当前位置 · 初始生存舱</span><span>Esc / 返回</span></footer>
+        </section>
+        <section id="warehouse" class="terminal warehouse-terminal" hidden role="dialog" aria-labelledby="warehouse-title">
+          <header><h2 id="warehouse-title">BASE STORAGE / 基地仓库</h2><button data-close>关闭</button></header>
+          <div id="storage" class="terminal-body" hidden>
+            <div class="stock-columns">
+              <section><h3>个人背包</h3><div id="warehouse-bag" class="warehouse-grid"></div><p id="warehouse-bag-empty" class="stock-empty" hidden>背包为空</p></section>
+              <section class="stock-controls" aria-label="物资转移">
+                <p id="warehouse-selection">选择一件物品</p>
+                <label>数量 <input id="amount" type="number" min="1" step="1" value="1" aria-describedby="warehouse-quantity"></label>
+                <button id="deposit" disabled>存入基地 →</button>
+                <button id="withdraw" disabled>← 取到背包</button>
+                <p id="warehouse-quantity"></p>
+              </section>
+              <section><h3>统一基地库存</h3><div id="base" class="warehouse-grid"></div><p id="warehouse-base-empty" class="stock-empty" hidden>基地库存为空</p></section>
+            </div>
+            <output id="transfer" role="status"></output>
+          </div>
+          <footer class="warehouse-footer"><span>当前位置 · 初始生存舱</span><span>Esc / 关闭仓库</span></footer>
+        </section>
+      </div>
+    <output id="field-target" hidden></output><output id="field-toast" aria-live="polite" hidden></output><div class="field-weather">34.6 °C · 相对湿度 12%</div></main><dialog id="field-settings" class="field-menu"><h2>游戏暂停</h2><p>WASD / 方向键移动 · E 交互 · 长按 E 采集 · Tab 终端 · 1–4 快捷栏</p><div class="field-sound"><label>环境音乐 <input type="range" min="0" max="100" data-audio="music"></label><label>操作音效 <input type="range" min="0" max="100" data-audio="effects"></label></div><button type="button" data-resume>继续游戏</button><button type="button" data-save>保存游戏</button><button type="button" data-load>读取存档</button><button type="button" data-restart>重新开始</button><button type="button" data-exit>返回试玩选择</button><output aria-live="polite"></output></dialog><dialog id="field-death" class="field-menu"><h2>生命信号中断</h2><p data-cause></p><button type="button" data-load>读取存档</button><button type="button" data-restart>重新开始</button></dialog>
+  </body>
+</html>
